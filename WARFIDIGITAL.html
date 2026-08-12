@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WARFI_C — Agence Marketing Digital & Publicité | Kinshasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noir: #0B0B0D;
+    --noir-2: #151215;
+    --rouge: #C81E1E;
+    --rouge-vif: #E63030;
+    --rouge-deep: #4A0808;
+    --creme: #F3EEE3;
+    --gris: #9A9298;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--noir);
+    color:var(--creme);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    color:var(--rouge-vif);
+    margin-bottom:14px;
+    display:block;
+  }
+  h1,h2,h3{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    line-height:1.05;
+  }
+  section{position:relative;}
+
+  /* ===== NAV ===== */
+  header{
+    position:fixed; top:0; left:0; width:100%;
+    z-index:100;
+    background:rgba(11,11,13,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  nav{
+    max-width:1180px;margin:0 auto;padding:0 32px;
+    height:76px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand img{height:44px;width:auto;}
+  .brand span{
+    font-family:'Anton',sans-serif;
+    font-size:22px;
+    letter-spacing:1px;
+    color:var(--creme);
+  }
+  .nav-links{display:flex;gap:36px;}
+  .nav-links a{
+    font-size:14px; font-weight:600;
+    color:var(--gris);
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--creme);}
+  .nav-cta{
+    background:var(--rouge);
+    color:#fff !important;
+    padding:11px 22px;
+    border-radius:4px;
+    font-size:14px;
+    font-weight:700;
+    transition:background .2s, transform .2s;
+  }
+  .nav-cta:hover{background:var(--rouge-vif);transform:translateY(-1px);}
+  .nav-links a.active{color:var(--rouge-vif);}
+  .nav-toggle{
+    display:none;
+    width:26px; height:20px;
+    position:relative;
+    background:none; border:none; cursor:pointer;
+    padding:0; z-index:110;
+  }
+  .nav-toggle span{
+    position:absolute; left:0; width:100%; height:2px;
+    background:var(--creme); border-radius:2px;
+    transition:transform .3s, opacity .3s, top .3s;
+  }
+  .nav-toggle span:nth-child(1){top:0;}
+  .nav-toggle span:nth-child(2){top:9px;}
+  .nav-toggle span:nth-child(3){top:18px;}
+  .nav-toggle.open span:nth-child(1){top:9px; transform:rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){top:9px; transform:rotate(-45deg);}
+
+  .mobile-menu{
+    position:fixed; inset:0;
+    background:rgba(11,11,13,0.98);
+    backdrop-filter:blur(10px);
+    z-index:99;
+    display:flex; flex-direction:column;
+    align-items:center; justify-content:center;
+    gap:34px;
+    opacity:0; pointer-events:none;
+    transition:opacity .3s;
+  }
+  .mobile-menu.open{opacity:1; pointer-events:auto;}
+  .mobile-menu a{
+    font-family:'Anton',sans-serif;
+    font-size:32px;
+    color:var(--creme);
+    text-transform:uppercase;
+    letter-spacing:1px;
+  }
+  .mobile-menu a:hover{color:var(--rouge-vif);}
+  .mobile-menu .nav-cta{margin-top:10px;}
+  body.menu-open{overflow:hidden;}
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal{
+    opacity:0;
+    transform:translateY(28px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+  .reveal-stagger.visible .stagger-item{opacity:1; transform:translateY(0);}
+  .stagger-item{
+    opacity:0; transform:translateY(20px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .stagger-item:nth-child(1){transition-delay:.05s;}
+  .stagger-item:nth-child(2){transition-delay:.12s;}
+  .stagger-item:nth-child(3){transition-delay:.19s;}
+  .stagger-item:nth-child(4){transition-delay:.26s;}
+  .stagger-item:nth-child(5){transition-delay:.33s;}
+  .stagger-item:nth-child(6){transition-delay:.40s;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:76px;
+    background:
+      radial-gradient(ellipse 900px 500px at 78% 15%, rgba(200,30,30,0.20), transparent 60%),
+      linear-gradient(180deg, var(--noir) 0%, #0B0B0D 100%);
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-beam{
+    position:absolute;
+    top:-10%; right:-8%;
+    width:70vw; height:140%;
+    background:conic-gradient(from 200deg at 30% 50%, transparent 0deg, rgba(200,30,30,0.35) 8deg, transparent 20deg);
+    filter:blur(2px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    max-width:1180px;margin:0 auto;padding:80px 32px;
+    display:grid; grid-template-columns:1.2fr 0.8fr; gap:60px; align-items:center;
+    width:100%;
+  }
+  .hero h1{
+    font-size:clamp(42px,5.5vw,74px);
+    color:var(--creme);
+    margin-bottom:8px;
+  }
+  .hero h1 .accent{color:var(--rouge-vif);}
+  .hero p.lead{
+    font-size:19px; line-height:1.6;
+    color:var(--gris);
+    max-width:520px;
+    margin:22px 0 34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:15px 28px;
+    border-radius:4px;
+    font-weight:700; font-size:15px;
+    transition:all .2s;
+  }
+  .btn-primary{background:var(--rouge); color:#fff;}
+  .btn-primary:hover{background:var(--rouge-vif); transform:translateY(-2px);}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,0.25); color:var(--creme);}
+  .btn-ghost:hover{border-color:var(--rouge-vif); color:var(--rouge-vif);}
+  .hero-logo{
+    display:flex; align-items:center; justify-content:center;
+  }
+  .hero-logo img{
+    width:100%; max-width:380px;
+    filter:drop-shadow(0 30px 60px rgba(200,30,30,0.35));
+  }
+  .scroll-cue{
+    position:absolute; bottom:36px; left:50%; transform:translateX(-50%);
+    font-size:11px; letter-spacing:3px; text-transform:uppercase;
+    color:var(--gris);
+    display:flex; flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue::after{
+    content:''; width:1px; height:36px;
+    background:linear-gradient(var(--gris), transparent);
+  }
+
+  /* ===== SECTION HEADERS ===== */
+  .sec-head{margin-bottom:52px; max-width:640px;}
+  .sec-head h2{font-size:clamp(30px,4vw,46px); color:var(--creme);}
+  .sec-head p{color:var(--gris); font-size:17px; margin-top:14px; line-height:1.6;}
+
+  /* ===== QUI SOMMES-NOUS ===== */
+  .about{padding:120px 0 100px;}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:center;}
+  .about-text p{font-size:18px; line-height:1.75; color:var(--gris);}
+  .about-stats{display:grid; grid-template-columns:1fr 1fr; gap:24px;}
+  .stat-card{
+    background:var(--noir-2);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:10px;
+    padding:28px 24px;
+  }
+  .stat-card .num{
+    font-family:'Anton',sans-serif; font-size:38px; color:var(--rouge-vif); display:block;
+  }
+  .stat-card .lbl{font-size:14px; color:var(--gris); margin-top:6px; display:block;}
+
+  /* ===== VISION / MISSION ===== */
+  .vm{padding:100px 0; background:var(--noir-2);}
+  .vm-grid{display:grid; grid-template-columns:1fr 1fr; gap:32px;}
+  .vm-card{
+    background:var(--noir);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:14px;
+    padding:44px 38px;
+    position:relative;
+    overflow:hidden;
+  }
+  .vm-card::before{
+    content:''; position:absolute; top:0; left:0; width:4px; height:100%;
+    background:var(--rouge);
+  }
+  .vm-card h3{font-size:26px; color:var(--creme); margin-bottom:16px;}
+  .vm-card p, .vm-card li{font-size:16px; line-height:1.7; color:var(--gris);}
+  .vm-card ol{padding-left:20px; display:flex; flex-direction:column; gap:10px;}
+  .vm-card ol li::marker{color:var(--rouge-vif); font-weight:700;}
+
+  /* ===== TRANSFORMATION: PROBLEMES -> SOLUTIONS ===== */
+  .transform{padding:120px 0;}
+  .transform-grid{
+    display:grid; grid-template-columns:1fr 1fr;
+    border-radius:18px; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .t-panel{padding:56px 44px;}
+  .t-dark{
+    background:var(--noir);
+  }
+  .t-light{
+    background:linear-gradient(135deg, var(--rouge-deep) 0%, var(--rouge) 130%);
+  }
+  .t-tag{
+    font-size:12px; letter-spacing:3px; text-transform:uppercase;
+    font-weight:700; margin-bottom:18px; display:block;
+  }
+  .t-dark .t-tag{color:var(--gris);}
+  .t-light .t-tag{color:rgba(255,255,255,0.75);}
+  .t-panel h3{font-size:28px; margin-bottom:26px;}
+  .t-dark h3{color:var(--creme);}
+  .t-light h3{color:#fff;}
+  .t-panel ul{display:flex; flex-direction:column; gap:16px;}
+  .t-panel li{
+    font-size:16px; line-height:1.6;
+    padding-left:26px; position:relative;
+  }
+  .t-dark li{color:var(--gris);}
+  .t-light li{color:rgba(255,255,255,0.92);}
+  .t-dark li::before{
+    content:'—'; position:absolute; left:0; color:var(--rouge-vif);
+  }
+  .t-light li::before{
+    content:'✓'; position:absolute; left:0; color:#fff; font-weight:700;
+  }
+
+  /* ===== SERVICES ===== */
+  .services{padding:120px 0; background:var(--noir-2);}
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:24px;
+  }
+  .service-card{
+    background:var(--noir);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:12px;
+    padding:34px 28px;
+    transition:border-color .2s, transform .2s;
+  }
+  .service-card:hover{border-color:var(--rouge); transform:translateY(-4px);}
+  .service-icon{
+    width:46px; height:46px;
+    border-radius:8px;
+    background:rgba(200,30,30,0.14);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+  }
+  .service-icon svg{width:22px;height:22px;stroke:var(--rouge-vif);}
+  .service-card h4{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:17px;
+    color:var(--creme); margin-bottom:8px; text-transform:none;
+  }
+  .service-card p{font-size:14.5px; color:var(--gris); line-height:1.6;}
+
+  /* ===== POURQUOI ===== */
+  .why{padding:120px 0;}
+  .why-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:28px;}
+  .why-card{padding:0 4px;}
+  .why-num{
+    font-family:'Anton',sans-serif; font-size:44px;
+    color:transparent;
+    -webkit-text-stroke:1.5px var(--rouge-vif);
+    margin-bottom:18px; display:block;
+  }
+  .why-card h4{
+    font-family:'Inter',sans-serif; font-weight:700; font-size:16.5px;
+    color:var(--creme); margin-bottom:10px; text-transform:none;
+  }
+  .why-card p{font-size:14.5px; color:var(--gris); line-height:1.65;}
+
+  /* ===== REALISATIONS ===== */
+  .work{padding:120px 0; background:var(--noir-2);}
+  .work-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
+  }
+  .work-card{
+    border-radius:14px; overflow:hidden;
+    background:var(--noir);
+    border:1px solid rgba(255,255,255,0.07);
+    position:relative;
+  }
+  .work-card.wide{grid-column:span 1;}
+  .work-img-wrap{
+    width:100%; aspect-ratio:1/1; overflow:hidden;
+  }
+  .work-img-wrap img{width:100%;height:100%;object-fit:cover; transition:transform .4s;}
+  .work-card:hover .work-img-wrap img{transform:scale(1.06);}
+  .work-caption{
+    padding:20px 22px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .work-caption span{font-size:14px; font-weight:600; color:var(--creme);}
+  .work-tag{
+    font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--rouge-vif); font-weight:700;
+  }
+
+  /* ===== IMPACT ===== */
+  .impact{padding:110px 0;}
+  .impact-inner{
+    background:linear-gradient(120deg, var(--noir-2) 0%, rgba(200,30,30,0.08) 100%);
+    border:1px solid rgba(255,255,255,0.07);
+    border-radius:18px;
+    padding:64px 60px;
+    display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;
+  }
+  .impact h2{font-size:32px; color:var(--creme); margin-bottom:20px;}
+  .impact p{font-size:16.5px; line-height:1.75; color:var(--gris);}
+  .impact-list{display:flex; flex-direction:column; gap:22px;}
+  .impact-item{display:flex; gap:16px; align-items:flex-start;}
+  .impact-dot{
+    width:8px;height:8px;border-radius:50%;background:var(--rouge-vif);
+    margin-top:9px; flex-shrink:0;
+  }
+  .impact-item p{color:var(--creme); font-size:16px;}
+
+  /* ===== CONTACT ===== */
+  .contact{
+    padding:130px 0 90px;
+    background:radial-gradient(ellipse 1000px 600px at 50% 0%, rgba(200,30,30,0.30), transparent 65%), var(--noir);
+    text-align:center;
+  }
+  .contact h2{
+    font-size:clamp(34px,5vw,58px);
+    color:var(--creme);
+    max-width:780px; margin:0 auto 20px;
+  }
+  .contact h2 .accent{color:var(--rouge-vif);}
+  .contact > .wrap > p{color:var(--gris); font-size:17px; max-width:560px; margin:0 auto 50px;}
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+    max-width:980px; margin:0 auto;
+  }
+  .contact-card{
+    background:var(--noir-2);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:12px;
+    padding:28px 20px;
+    transition:border-color .2s, transform .2s;
+  }
+  .contact-card:hover{border-color:var(--rouge); transform:translateY(-3px);}
+  .contact-card svg{width:24px;height:24px; stroke:var(--rouge-vif); margin-bottom:14px;}
+  .contact-card .clabel{font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gris); display:block; margin-bottom:6px;}
+  .contact-card .cval{font-size:14.5px; font-weight:600; color:var(--creme); overflow-wrap:anywhere;}
+
+  /* ===== FOOTER ===== */
+  footer{
+    background:var(--noir-2);
+    padding:50px 0 30px;
+    border-top:1px solid rgba(255,255,255,0.07);
+  }
+  .footer-inner{
+    display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:20px;
+  }
+  .footer-brand{display:flex; align-items:center; gap:12px;}
+  .footer-brand img{height:34px;}
+  .footer-brand span{font-family:'Anton',sans-serif; font-size:17px; color:var(--creme);}
+  .footer-tag{font-size:13px; color:var(--gris);}
+  .footer-socials{display:flex; gap:22px;}
+  .footer-socials a{font-size:13px; font-weight:600; color:var(--gris); transition:color .2s;}
+  .footer-socials a:hover{color:var(--rouge-vif);}
+  .footer-bottom{
+    text-align:center; margin-top:34px; padding-top:24px;
+    border-top:1px solid rgba(255,255,255,0.05);
+    font-size:12.5px; color:#666;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  /* ===== CONTACT FORM ===== */
+  .contact-form{
+    max-width:640px; margin:56px auto 0;
+    background:var(--noir-2);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:38px;
+    text-align:left;
+  }
+  .contact-form h3{
+    font-family:'Inter',sans-serif; text-transform:none;
+    font-size:19px; font-weight:700; color:var(--creme); margin-bottom:22px;
+  }
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px;}
+  .form-field{margin-bottom:16px;}
+  .form-field label{
+    display:block; font-size:12.5px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--gris); margin-bottom:8px; font-weight:600;
+  }
+  .form-field input, .form-field select, .form-field textarea{
+    width:100%;
+    background:var(--noir);
+    border:1px solid rgba(255,255,255,0.12);
+    border-radius:6px;
+    padding:12px 14px;
+    color:var(--creme);
+    font-family:'Inter',sans-serif;
+    font-size:14.5px;
+    transition:border-color .2s;
+  }
+  .form-field textarea{resize:vertical; min-height:100px;}
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{
+    outline:none; border-color:var(--rouge-vif);
+  }
+  .form-submit{
+    width:100%; border:none; cursor:pointer;
+    background:var(--rouge); color:#fff;
+    padding:15px; border-radius:6px;
+    font-weight:700; font-size:15px;
+    transition:background .2s;
+  }
+  .form-submit:hover{background:var(--rouge-vif);}
+  .form-note{font-size:12.5px; color:var(--gris); margin-top:14px; text-align:center;}
+
+  @media (max-width:900px){
+    .nav-links{display:none;}
+    .nav-toggle{display:block;}
+    .hero-inner{grid-template-columns:1fr; text-align:center;}
+    .hero p.lead{margin-left:auto;margin-right:auto;}
+    .hero-ctas{justify-content:center;}
+    .hero-logo{order:-1; max-width:220px; margin:0 auto;}
+    .about-grid, .vm-grid, .transform-grid, .impact-inner{grid-template-columns:1fr;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:repeat(2,1fr);}
+    .work-grid{grid-template-columns:repeat(2,1fr);}
+    .contact-grid{grid-template-columns:repeat(2,1fr);}
+    .about-stats{margin-top:20px;}
+  }
+  @media (max-width:560px){
+    .services-grid, .why-grid, .work-grid, .contact-grid{grid-template-columns:1fr;}
+    .impact-inner{padding:40px 26px;}
+    .form-row{grid-template-columns:1fr;}
+    .contact-form{padding:28px 22px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="brand">
+      <img src="assets/logo-transparent.png" alt="Logo WARFI_C">
+      <span>WARFI_C</span>
+    </div>
+    <div class="nav-links">
+      <a href="#about">Agence</a>
+      <a href="#services">Services</a>
+      <a href="#work">Réalisations</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="https://wa.me/243985625616" class="nav-cta">Discutons</a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Ouvrir le menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-link">Agence</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#work" class="mobile-link">Réalisations</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="https://wa.me/243985625616" class="btn btn-primary nav-cta">Discutons</a>
+</div>
+
+<section class="hero">
+  <div class="hero-beam"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Warfigroupe présente</span>
+      <h1>De l'ombre <span class="accent">à la lumière.</span></h1>
+      <p class="lead">WARFI_C est une agence de marketing digital basée à Kinshasa, spécialisée dans les spots publicitaires, les campagnes digitales et les stratégies de communication pensées pour le marché congolais.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Démarrer un projet</a>
+        <a href="#work" class="btn btn-ghost">Voir nos réalisations</a>
+      </div>
+    </div>
+    <div class="hero-logo">
+      <img src="assets/logo-transparent.png" alt="WARFI_C — De l'ombre à la lumière">
+    </div>
+  </div>
+  <div class="scroll-cue">Découvrir</div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <span class="eyebrow">Qui sommes-nous</span>
+        <h2 style="font-size:38px;color:var(--creme);margin-bottom:20px;">L'agence qui parle<br>le langage du marché congolais</h2>
+        <p>WARFI_C accompagne les entreprises, start-up et commerces de Kinshasa dans la promotion de leurs produits et services — à travers des spots publicitaires, des campagnes digitales et des stratégies de communication réellement adaptées au terrain local.</p>
+      </div>
+      <div class="about-stats reveal-stagger reveal">
+        <div class="stat-card"><span class="num">100%</span><span class="lbl">Marché congolais</span></div>
+        <div class="stat-card"><span class="num">360°</span><span class="lbl">Spots, campagnes & branding</span></div>
+        <div class="stat-card"><span class="num">Local</span><span class="lbl">Tarifs accessibles</span></div>
+        <div class="stat-card"><span class="num">Impact</span><span class="lbl">Emploi & jeunes talents</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="vm">
+  <div class="wrap">
+    <div class="vm-grid reveal-stagger reveal">
+      <div class="vm-card stagger-item">
+        <h3>Notre vision</h3>
+        <p>Devenir un acteur majeur de la transformation digitale en RDC en combinant créativité, technologie et impact social — et accompagner des milliers d'entreprises à renforcer leur présence en ligne, tout en inspirant une nouvelle génération de créateurs congolais.</p>
+      </div>
+      <div class="vm-card stagger-item">
+        <h3>Notre mission</h3>
+        <ol>
+          <li>Offrir aux entreprises des solutions marketing modernes et accessibles.</li>
+          <li>Créer des contenus publicitaires professionnels et attractifs.</li>
+          <li>Accompagner les start-up dans leur croissance et leur visibilité.</li>
+          <li>Contribuer à la création d'emplois dans le secteur digital.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="transform">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Le constat</span>
+      <h2>Du problème à la solution</h2>
+    </div>
+    <div class="transform-grid reveal">
+      <div class="t-panel t-dark">
+        <span class="t-tag">Les défis du marché</span>
+        <h3>Ce qui freine les entreprises</h3>
+        <ul>
+          <li>Manque de stratégies marketing structurées.</li>
+          <li>Difficulté à attirer une audience qualifiée.</li>
+          <li>Absence de contenus publicitaires modernes et percutants.</li>
+          <li>Manque d'expertise digitale locale pour les start-up et PME.</li>
+        </ul>
+      </div>
+      <div class="t-panel t-light">
+        <span class="t-tag">Ce que nous apportons</span>
+        <h3>Nos solutions</h3>
+        <ul>
+          <li>Création de spots publicitaires captivants.</li>
+          <li>Conception de campagnes digitales ciblées.</li>
+          <li>Structuration de la communication des entreprises.</li>
+          <li>Accompagnement complet, du lancement à la fidélisation client.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Ce que nous faisons</span>
+      <h2>Nos services</h2>
+      <p>Une offre complète pour construire, lancer et faire grandir votre présence digitale.</p>
+    </div>
+    <div class="services-grid reveal-stagger reveal">
+      <div class="service-card stagger-item">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M23 7L16 12L23 17V7Z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg></div>
+        <h4>Création de spots publicitaires</h4>
+        <p>Des vidéos publicitaires pensées pour capter l'attention et convertir.</p>
+      </div>
+      <div class="service-card stagger-item">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9H21M9 21V9"/></svg></div>
+        <h4>Landing pages & pages de vente</h4>
+        <p>Des pages conçues pour transformer vos visiteurs en clients.</p>
+      </div>
+      <div class="service-card stagger-item">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 3V21H21"/><path d="M7 15L11 10L14 13L20 6"/></svg></div>
+        <h4>Gestion de campagnes marketing</h4>
+        <p>Pilotage et optimisation de vos campagnes pour un vrai retour sur investissement.</p>
+      </div>
+      <div class="service-card stagger-item">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7V12L15 15"/></svg></div>
+        <h4>Stratégies digitales sur mesure</h4>
+        <p>Une feuille de route adaptée à votre secteur et à votre marché.</p>
+      </div>
+      <div class="service-card stagger-item">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M12 2L15 9L22 10L17 15L18 22L12 18.5L6 22L7 15L2 10L9 9L12 2Z"/></svg></div>
+        <h4>Branding & identité visuelle</h4>
+        <p>Logo, charte graphique et univers de marque cohérents et mémorables.</p>
+      </div>
+      <div class="service-card stagger-item">
+        <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M17 21V19C17 16.8 15.2 15 13 15H5C2.8 15 1 16.8 1 19V21"/><circle cx="9" cy="7" r="4"/><path d="M23 21V19C23 17.1 21.7 15.5 20 15.1"/><path d="M16 3.1C17.7 3.5 19 5.1 19 7C19 8.9 17.7 10.5 16 10.9"/></svg></div>
+        <h4>Accompagnement des start-up</h4>
+        <p>Du lancement à la fidélisation client, un suivi de bout en bout.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pourquoi WARFI_C</span>
+      <h2>Ce qui nous distingue</h2>
+    </div>
+    <div class="why-grid reveal-stagger reveal">
+      <div class="why-card stagger-item">
+        <span class="why-num">01</span>
+        <h4>Le marché congolais</h4>
+        <p>Nous comprenons ses codes, ses usages et ses habitudes de consommation.</p>
+      </div>
+      <div class="why-card stagger-item">
+        <span class="why-num">02</span>
+        <h4>Des contenus adaptés</h4>
+        <p>Modernes, créatifs, pensés pour répondre aux vrais besoins de nos clients.</p>
+      </div>
+      <div class="why-card stagger-item">
+        <span class="why-num">03</span>
+        <h4>Des tarifs accessibles</h4>
+        <p>Un résultat professionnel sans les coûts d'une grande agence internationale.</p>
+      </div>
+      <div class="why-card stagger-item">
+        <span class="why-num">04</span>
+        <h4>La créativité locale</h4>
+        <p>Nous valorisons les talents congolais et investissons dans leur formation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Portfolio</span>
+      <h2>Nos réalisations</h2>
+      <p>Un aperçu de spots et campagnes réalisés pour nos clients.</p>
+    </div>
+    <div class="work-grid reveal-stagger reveal">
+      <div class="work-card stagger-item">
+        <div class="work-img-wrap"><img src="assets/realisation-jus.jpg" alt="Spot publicitaire Jus de Busab"></div>
+        <div class="work-caption"><span>Jus de Busab</span><span class="work-tag">Spot produit</span></div>
+      </div>
+      <div class="work-card stagger-item">
+        <div class="work-img-wrap"><img src="assets/realisation-restaurant.jpg" alt="Spot publicitaire restaurant"></div>
+        <div class="work-caption"><span>Restaurant</span><span class="work-tag">Spot digital</span></div>
+      </div>
+      <div class="work-card stagger-item">
+        <div class="work-img-wrap"><img src="assets/realisation-etech.jpg" alt="Spot publicitaire E-Tech Solution"></div>
+        <div class="work-caption"><span>E-Tech Solution</span><span class="work-tag">Spot service</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="impact">
+  <div class="wrap">
+    <div class="impact-inner reveal">
+      <div>
+        <span class="eyebrow">Impact social</span>
+        <h2>Un impact au-delà de la publicité</h2>
+        <p>Chaque projet WARFI_C contribue à faire grandir l'écosystème digital congolais.</p>
+      </div>
+      <div class="impact-list">
+        <div class="impact-item"><span class="impact-dot"></span><p>Création d'emplois et formation de jeunes créatifs.</p></div>
+        <div class="impact-item"><span class="impact-dot"></span><p>Soutien aux start-up locales et promotion du Made in Congo.</p></div>
+        <div class="impact-item"><span class="impact-dot"></span><p>Construction d'une nouvelle génération de professionnels du digital.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow">Contact</span>
+    <h2>Avec WARFI_C, <span class="accent">de l'ombre à la lumière.</span></h2>
+    <p>Parlons de votre projet et donnons à votre marque la visibilité qu'elle mérite.</p>
+    <div class="contact-grid reveal-stagger reveal">
+      <a href="mailto:Christianwafi03@gmail.com" class="contact-card stagger-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6L12 13L22 6"/></svg>
+        <span class="clabel">Email</span>
+        <span class="cval">Christianwafi03<wbr>@gmail.com</span>
+      </a>
+      <a href="https://wa.me/243985625616" class="contact-card stagger-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M3 21L4.5 16.5C3.5 14.9 3 13 3 11C3 5.5 7.5 1 13 1C18.5 1 23 5.5 23 11C23 16.5 18.5 21 13 21C11 21 9.1 20.5 7.5 19.5L3 21Z"/></svg>
+        <span class="clabel">WhatsApp</span>
+        <span class="cval">+243 985 625 616</span>
+      </a>
+      <a href="https://tiktok.com/@warfi_c" class="contact-card stagger-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M16 3V14.5C16 16.4 14.4 18 12.5 18C10.6 18 9 16.4 9 14.5C9 12.6 10.6 11 12.5 11"/><path d="M16 3C16 5.2 17.8 7 20 7"/></svg>
+        <span class="clabel">TikTok</span>
+        <span class="cval">@warfi_c</span>
+      </a>
+      <a href="https://facebook.com/christian.warfi" class="contact-card stagger-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M18 2H15C13.3 2 12 3.3 12 5V8H9V12H12V22H16V12H19L20 8H16V5C16 4.4 16.4 4 17 4H20V2Z"/></svg>
+        <span class="clabel">Facebook</span>
+        <span class="cval">Christian_Warfi</span>
+      </a>
+    </div>
+
+    <form class="contact-form reveal" id="contact-form">
+      <h3>Décrivez votre projet</h3>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="f-name">Nom</label>
+          <input type="text" id="f-name" required placeholder="Votre nom">
+        </div>
+        <div class="form-field">
+          <label for="f-phone">Téléphone / WhatsApp</label>
+          <input type="tel" id="f-phone" required placeholder="+243 ...">
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="f-service">Service souhaité</label>
+        <select id="f-service">
+          <option>Spot publicitaire</option>
+          <option>Campagne digitale</option>
+          <option>Landing page / page de vente</option>
+          <option>Branding & identité visuelle</option>
+          <option>Accompagnement start-up</option>
+          <option>Autre</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="f-msg">Votre message</label>
+        <textarea id="f-msg" required placeholder="Parlez-nous de votre projet..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Envoyer sur WhatsApp</button>
+      <p class="form-note">Ouvre WhatsApp avec votre message pré-rempli, prêt à envoyer.</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo-transparent.png" alt="Logo WARFI_C">
+        <span>WARFI_C</span>
+      </div>
+      <span class="footer-tag">Agence Marketing Digital & Publicité — Kinshasa, RDC</span>
+      <div class="footer-socials">
+        <a href="https://tiktok.com/@warfi_c">TikTok</a>
+        <a href="https://facebook.com/christian.warfi">Facebook</a>
+        <a href="mailto:Christianwafi03@gmail.com">Email</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© WARFI_C — Tous droits réservés. Merci de votre confiance.</div>
+  </div>
+</footer>
+
+<script>
+  // ===== Menu mobile =====
+  const toggle = document.getElementById('nav-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  toggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    toggle.classList.toggle('open', isOpen);
+    document.body.classList.toggle('menu-open', isOpen);
+  });
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      toggle.classList.remove('open');
+      document.body.classList.remove('menu-open');
+    });
+  });
+
+  // ===== Lien actif au scroll =====
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  const setActive = () => {
+    let current = '';
+    sections.forEach(sec => {
+      const top = sec.offsetTop - 110;
+      if (window.scrollY >= top) current = sec.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+  };
+  window.addEventListener('scroll', setActive);
+  setActive();
+
+  // ===== Animations au scroll =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // ===== Formulaire -> WhatsApp =====
+  const form = document.getElementById('contact-form');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('f-name').value.trim();
+    const phone = document.getElementById('f-phone').value.trim();
+    const service = document.getElementById('f-service').value;
+    const msg = document.getElementById('f-msg').value.trim();
+
+    const text =
+      `Bonjour WARFI_C, je m'appelle ${name}.%0A` +
+      `Téléphone : ${phone}%0A` +
+      `Service souhaité : ${service}%0A` +
+      `Message : ${msg}`;
+
+    window.open(`https://wa.me/243985625616?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
